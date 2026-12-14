@@ -1,0 +1,15 @@
+{
+  "name": "Masjid Umar Ibn Al-Khattab",
+  "short_name": "Masjid Umar",
+  "description": "Prayer times, Jumu'ah and programmes at Masjid Umar Ibn Al-Khattab, Lahore.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#EAD9B8",
+  "theme_color": "#5A1018",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
