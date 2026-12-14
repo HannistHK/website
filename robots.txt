@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://umaribnalkhattab.com/sitemap.xml
+Sitemap: https://masjid.umaribnalkhattab.com/sitemap.xml
