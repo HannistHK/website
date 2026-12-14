@@ -16,8 +16,8 @@
   var UR = (D.documentElement.lang || "").slice(0, 2) === "ur";
   if (UR) { NAMES = { fajr: "فجر", sunrise: "طلوعِ آفتاب", dhuhr: "ظہر", asr: "عصر", maghrib: "مغرب", isha: "عشاء" }; JUMUAH = "جمعہ"; }
   var S = UR
-    ? { tomorrow: " · کل", at: "", in: "", today: "آج", tomorrowW: "کل", d: " دن ", h: " گھنٹے ", m: " منٹ", left: " باقی", copied: "کاپی ہو گیا: ", fri: " · ج", cap: "لاہور کے لیے نظام الاوقات، ", ah: "ھ" }
-    : { tomorrow: " · tomorrow", at: "at ", in: "in ", today: "Today", tomorrowW: "Tomorrow", d: "d ", h: "h ", m: "m", left: "", copied: "Copied: ", fri: " · J", cap: "Prayer timetable for Lahore, ", ah: " AH" };
+    ? { tomorrow: " · کل", at: "", in: "", today: "آج", tomorrowW: "کل", d: " دن ", h: " گھنٹے ", m: " منٹ", left: " باقی", copied: "کاپی ہو گیا: ", cap: "لاہور کے لیے نماز کے آغاز کے اوقات، ", ah: "ھ" }
+    : { tomorrow: " · tomorrow", at: "at ", in: "in ", today: "Today", tomorrowW: "Tomorrow", d: "d ", h: "h ", m: "m", left: "", copied: "Copied: ", cap: "Prayer start times for Lahore, ", ah: " AH" };
   var LOC = UR ? "ur-PK-u-nu-latn" : "en-GB";
   var store = {
     get: function (k) { try { return W.localStorage.getItem(k); } catch (e) { return null; } },
@@ -49,11 +49,13 @@
     return small ? s + (UR ? " " : "") + "<small>" + ap + "</small>" : s + " " + ap;
   }
   function row(y, m, d) {
-    var r = T.days[pad(m) + "-" + pad(d)] || (m === 2 && d === 29 ? T.days["02-28"] : null);
+    var key = pad(m) + "-" + pad(d);
+    var yk = T.years && T.years[String(y)];
+    var r = (yk && yk[key]) || T.days[key] || (m === 2 && d === 29 ? T.days["02-28"] : null);
     if (!r) return null;
-    var b = {}, j = {};
+    var b = {}, j = {}, J = T.jamaat || {};
     BK.forEach(function (k, i) { b[k] = r[i]; });
-    JK.forEach(function (k, i) { j[k] = r[6 + i]; });
+    JK.forEach(function (k, i) { j[k] = r.length > 6 ? r[6 + i] : J[k]; });
     return { b: b, j: j, fri: weekday(y, m, d) === 5 };
   }
   function jamaats(y, m, d) {
@@ -132,7 +134,6 @@
       if (el.closest(".jbar")) el.innerHTML = t12(val, true); else el.textContent = t12(val);
     });
     $$('[data-name="dhuhr"]').forEach(function (el) { el.textContent = r.fri ? JUMUAH : NAMES.dhuhr; });
-    $$("[data-sample-note]").forEach(function (el) { el.hidden = !T.sample; });
     return r;
   }
   function markState(nx) {
@@ -188,10 +189,10 @@
   setInterval(tick, 1000);
   D.addEventListener("visibilitychange", function () { if (!D.hidden) { last.nx = ""; state.key = ""; tick(); } });
 
-  /* ───────── monthly timetable ───────── */
+  /* ───────── monthly timetable (start times only) ───────── */
   var mtable = $("[data-month-table]");
   if (mtable) {
-    var view = "jamaat", off = 0;
+    var off = 0;
     var mFmt = null; try { mFmt = new Intl.DateTimeFormat(LOC, { month: "long", year: "numeric", timeZone: "UTC" }); } catch (e) {}
     var dFmt = null; try { dFmt = new Intl.DateTimeFormat(LOC, { weekday: "short", timeZone: "UTC" }); } catch (e) {}
     var renderMonth = function () {
@@ -206,12 +207,8 @@
         var h = hijri(y, m, d), isToday = (off === 0 && d === now.d);
         var wd = dFmt ? dFmt.format(new Date(Date.UTC(y, m - 1, d, 12))) : "";
         var cells = BK.map(function (k) {
-          var val;
-          if (k === "sunrise") val = r.b.sunrise;
-          else if (view === "begins") val = (k === "dhuhr" && r.fri) ? r.b.dhuhr : r.b[k];
-          else val = (k === "dhuhr" && r.fri) ? (T.jumuah || CFG.jumuah_time) : r.j[k];
           var cls = k === "dhuhr" ? ' class="dh"' : (k === "sunrise" ? ' class="sr"' : "");
-          return "<td" + cls + ">" + t12(val) + (k === "dhuhr" && r.fri && view === "jamaat" ? S.fri : "") + "</td>";
+          return "<td" + cls + ">" + t12(r.b[k]) + "</td>";
         }).join("");
         html += '<tr class="' + (r.fri ? "is-fri " : "") + (isToday ? "is-today" : "") + '"' + (isToday ? ' aria-current="date"' : "") + '><th scope="row">' + wd + " " + d + '</th><td class="hj">' + (h ? h.d + " " + HS[h.m - 1] : "") + "</td>" + cells + "</tr>";
       }
@@ -220,13 +217,6 @@
       if (cap) cap.textContent = S.cap + (mFmt ? mFmt.format(base) : "") + (h1 && h2 ? " (" + HM[h1.m - 1] + (h1.m !== h2.m ? " – " + HM[h2.m - 1] : "") + " " + h2.y + " AH)" : "");
     };
     renderMonth();
-    $$("[data-view]").forEach(function (b) {
-      b.addEventListener("click", function () {
-        view = b.getAttribute("data-view");
-        $$("[data-view]").forEach(function (x) { x.classList.toggle("is-on", x === b); x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
-        renderMonth();
-      });
-    });
     $$("[data-month]").forEach(function (b) {
       b.addEventListener("click", function () { var v = +b.getAttribute("data-month"); off = v === 0 ? 0 : off + v; renderMonth(); });
     });

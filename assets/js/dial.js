@@ -9,7 +9,7 @@
   if (!M) return;
   var REDUCE = W.matchMedia && W.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var FINE = W.matchMedia && W.matchMedia("(hover: hover) and (pointer: fine)").matches;
-  var LAT = (CFG.geo && CFG.geo.lat) || 31.465, LNG = (CFG.geo && CFG.geo.lng) || 74.43, QIBLA = CFG.qibla_deg || 260.5;
+  var LAT = (CFG.geo && CFG.geo.lat) || 31.465218, LNG = (CFG.geo && CFG.geo.lng) || 74.463108, QIBLA = CFG.qibla_deg || 260.5;
   var R2D = 180 / Math.PI, D2R = Math.PI / 180, TAU = Math.PI * 2;
   var FONT = "Cairo, system-ui, sans-serif";
   function C(a) { return "rgba(234,217,184," + a + ")"; }
