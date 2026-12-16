@@ -1,0 +1,11 @@
+# Files in this folder can be edited without rebuilding the site (forms.js gets the registration link,
+# prayer-times.js the timetable), so browsers must check for a newer copy every time.
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresDefault "access plus 0 seconds"
+  ExpiresByType application/javascript "access plus 0 seconds"
+  ExpiresByType text/javascript "access plus 0 seconds"
+</IfModule>
+<IfModule mod_headers.c>
+  Header set Cache-Control "no-cache"
+</IfModule>

@@ -22,10 +22,10 @@
   var UR = (D.documentElement.lang || "").slice(0, 2) === "ur";
   var T = UR ? {
     facing: "آپ کا رخ قبلہ کی طرف ہے۔", turn: function (r, d) { return "قبلہ کی طرف رخ کرنے کے لیے " + d + "° " + (r ? "دائیں" : "بائیں") + " مڑیں۔"; },
-    hold: "فون کو سیدھا رکھیں، اسکرین اوپر کی طرف۔", none: "اس ڈیوائس میں کمپاس نہیں ملا۔ قبلہ حقیقی شمال سے " + QIBLA + "° پر ہے۔",
-    https: "کمپاس کے لیے محفوظ (https) کنکشن ضروری ہے۔ قبلہ حقیقی شمال سے " + QIBLA + "° پر ہے۔",
-    denied: "کمپاس کی اجازت نہیں ملی۔ قبلہ حقیقی شمال سے " + QIBLA + "° پر ہے۔", denied2: "کمپاس کی اجازت نہیں ملی۔",
-    nobrowser: "اس براؤزر میں کمپاس دستیاب نہیں۔ قبلہ حقیقی شمال سے " + QIBLA + "° پر ہے۔"
+    hold: "فون کو سیدھا لٹائیں، اسکرین اوپر کی طرف۔", none: "اس ڈیوائس میں کمپاس نہیں ملا۔ قبلہ شمال سے " + QIBLA + "° پر ہے۔",
+    https: "کمپاس کے لیے سائٹ https پر کھولیں۔ قبلہ شمال سے " + QIBLA + "° پر ہے۔",
+    denied: "کمپاس کی اجازت نہیں ملی۔ قبلہ شمال سے " + QIBLA + "° پر ہے۔", denied2: "کمپاس کی اجازت نہیں ملی۔",
+    nobrowser: "اس براؤزر میں کمپاس نہیں چلتا۔ قبلہ شمال سے " + QIBLA + "° پر ہے۔"
   } : {
     facing: "You are facing the Qibla.", turn: function (r, d) { return "Turn " + (r ? "right" : "left") + " " + d + "° to face the Qibla."; },
     hold: "Hold your phone flat, screen up.", none: "No compass found on this device. The Qibla is " + QIBLA + "° from true north.",

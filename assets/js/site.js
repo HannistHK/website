@@ -16,7 +16,7 @@
   var UR = (D.documentElement.lang || "").slice(0, 2) === "ur";
   if (UR) { NAMES = { fajr: "فجر", sunrise: "طلوعِ آفتاب", dhuhr: "ظہر", asr: "عصر", maghrib: "مغرب", isha: "عشاء" }; JUMUAH = "جمعہ"; }
   var S = UR
-    ? { tomorrow: " · کل", at: "", in: "", today: "آج", tomorrowW: "کل", d: " دن ", h: " گھنٹے ", m: " منٹ", left: " باقی", copied: "کاپی ہو گیا: ", cap: "لاہور کے لیے نماز کے آغاز کے اوقات، ", ah: "ھ" }
+    ? { tomorrow: " · کل", at: "", in: "", today: "آج", tomorrowW: "کل", d: " دن ", h: " گھنٹے ", m: " منٹ", left: " باقی", copied: "کاپی ہو گیا: ", cap: "لاہور میں نماز شروع ہونے کے اوقات، ", ah: "ھ" }
     : { tomorrow: " · tomorrow", at: "at ", in: "in ", today: "Today", tomorrowW: "Tomorrow", d: "d ", h: "h ", m: "m", left: "", copied: "Copied: ", cap: "Prayer start times for Lahore, ", ah: " AH" };
   var LOC = UR ? "ur-PK-u-nu-latn" : "en-GB";
   var store = {

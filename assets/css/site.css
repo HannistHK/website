@@ -990,3 +990,6 @@ body.menu-open .hdr .nav__brand{opacity:1;transform:none;pointer-events:auto}
 
 /* in-page anchors (e.g. /visit/#ask) land below the sticky header */
 section[id]{scroll-margin-top:calc(var(--hdr-h) + 24px)}
+
+/* visit: WhatsApp number under the call number */
+.ccard__wa{margin-top:6px;font-size:15px;opacity:.85}
