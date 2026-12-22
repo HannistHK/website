@@ -1,0 +1,476 @@
+/* Timing Poster page & Iteration 04 ("Bilingual Heritage") print layout */
+
+.poster-sec{
+  padding-block:clamp(48px,6vw,92px) clamp(70px,9vw,130px);
+}
+.poster-layout{
+  display:grid;
+  grid-template-columns:minmax(0,340px) minmax(0,1fr);
+  gap:clamp(32px,5vw,76px);
+  align-items:start;
+}
+.poster-panel{
+  position:sticky;
+  top:calc(var(--hdr-h) + 28px);
+  display:grid;
+  gap:18px;
+}
+.poster-panel__h{
+  font-size:clamp(22px,2vw,28px);
+  font-weight:800;
+  line-height:1.25;
+  color:var(--ox);
+}
+.poster-panel__p{
+  font-size:15.5px;
+  line-height:1.65;
+  color:var(--es);
+  opacity:.84;
+}
+.poster-panel__actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-top:4px;
+}
+.poster-panel__actions .btn{
+  justify-content:center;
+}
+.poster-meta{
+  list-style:none;
+  margin:6px 0 0;
+  padding:16px 0 0;
+  border-top:1px solid var(--line);
+  display:grid;
+  gap:9px;
+  font-size:14px;
+  line-height:1.5;
+  color:var(--es);
+  opacity:.8;
+}
+.poster-meta li{
+  display:flex;
+  justify-content:space-between;
+  gap:16px;
+}
+.poster-meta b{
+  font-weight:700;
+  color:var(--ox);
+  opacity:1;
+}
+.poster-back{
+  justify-self:start;
+  font-size:14.5px;
+  font-weight:700;
+  color:var(--ox);
+}
+
+/* Responsive A4 frame wrapper */
+.poster-stage{
+  display:flex;
+  justify-content:center;
+  align-items:flex-start;
+  min-width:0;
+}
+.poster-frame{
+  position:relative;
+  width:100%;
+  max-width:660px;
+  aspect-ratio:794 / 1123;
+  background:#F4ECE0;
+  border-radius:4px;
+  overflow:hidden;
+  box-shadow:0 28px 68px rgba(42,26,20,.18), 0 4px 14px rgba(42,26,20,.08);
+  border:1px solid rgba(90,16,24,.12);
+}
+
+/* Fixed logical A4 artboard (794x1123), scaled cleanly to fit any viewport */
+.jp{
+  position:absolute;
+  top:0;
+  left:0;
+  width:794px;
+  height:1123px;
+  transform-origin:top left;
+  transform:scale(var(--jp-scale, 1));
+  display:flex;
+  flex-direction:column;
+  background:#F4ECE0;
+  color:#2A1A14;
+  font-family:"Cairo",system-ui,-apple-system,sans-serif;
+  direction:ltr;
+  text-align:left;
+  -webkit-font-smoothing:antialiased;
+}
+.jp *{box-sizing:border-box;margin:0;padding:0}
+.jp [lang="ur"],.jp [lang="ar"]{letter-spacing:0!important;text-transform:none!important}
+
+/* Oxblood top banner */
+.jp__banner{
+  position:relative;
+  background:linear-gradient(165deg,#6B1721 0%,#5A1018 55%,#460C13 100%);
+  color:#EAD9B8;
+  padding:34px 60px 30px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+}
+.jp__banner::after{
+  content:"";
+  position:absolute;
+  left:0;right:0;bottom:0;
+  height:4px;
+  background:#EAD9B8;
+  box-shadow:0 3px 0 #5A1018;
+}
+.jp__logo{
+  width:46px;
+  height:85px;
+  flex:none;
+  color:#EAD9B8;
+  margin-bottom:12px;
+  display:block;
+}
+.jp__m-en{
+  font-size:28px;
+  font-weight:800;
+  letter-spacing:-0.015em;
+  color:#F2E7D2;
+  line-height:1.12;
+}
+.jp__m-ur{
+  font-size:22px;
+  font-weight:700;
+  color:#EAD9B8;
+  direction:rtl;
+  margin-top:2px;
+  line-height:1.3;
+  letter-spacing:0;
+}
+.jp__m-meta{
+  margin-top:10px;
+  font-size:11.5px;
+  font-weight:700;
+  letter-spacing:0.22em;
+  text-transform:uppercase;
+  color:#EAD9B8;
+  opacity:0.76;
+}
+
+/* Sub-header bar */
+.jp__subhead{
+  padding:22px 64px 16px;
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  border-bottom:1px solid rgba(90,16,24,0.22);
+}
+.jp__sh-en{
+  font-size:14.5px;
+  font-weight:800;
+  letter-spacing:0.2em;
+  text-transform:uppercase;
+  color:#5A1018;
+}
+.jp__sh-mid{
+  font-size:12px;
+  font-weight:600;
+  color:#2A1A14;
+  opacity:0.58;
+}
+.jp__sh-ur{
+  font-size:20px;
+  font-weight:700;
+  color:#5A1018;
+  direction:rtl;
+  letter-spacing:0;
+}
+
+/* Column headings */
+.jp__colhead{
+  padding:12px 64px 8px;
+  display:grid;
+  grid-template-columns:1fr 220px 1fr;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:0.18em;
+  text-transform:uppercase;
+  color:#8C8A84;
+}
+.jp__colhead span:nth-child(2){text-align:center}
+.jp__colhead span:nth-child(3){
+  text-align:right;
+  letter-spacing:0;
+  text-transform:none;
+  font-size:14px;
+  font-weight:700;
+}
+
+/* Symmetric bilingual rows */
+.jp__table{
+  list-style:none;
+  margin:0 64px;
+  border-top:1.5px solid rgba(42,26,20,0.22);
+}
+.jp__table li{
+  display:grid;
+  grid-template-columns:1fr 220px 1fr;
+  align-items:center;
+  padding:16px 8px;
+  border-bottom:1px solid rgba(42,26,20,0.14);
+}
+.jp__table li:nth-child(even){background:rgba(234,217,184,0.34)}
+.jp__table li:last-child{border-bottom:1.5px solid rgba(42,26,20,0.22)}
+
+.jp__c-en{
+  font-size:26px;
+  font-weight:700;
+  color:#2A1A14;
+  letter-spacing:-0.01em;
+}
+.jp__c-time{
+  text-align:center;
+  font-size:40px;
+  font-weight:800;
+  color:#5A1018;
+  font-variant-numeric:tabular-nums;
+  line-height:1;
+}
+.jp__c-time small{
+  font-size:14px;
+  font-weight:700;
+  letter-spacing:0.08em;
+  margin-left:5px;
+  color:#2A1A14;
+  opacity:0.6;
+}
+.jp__c-ur{
+  font-size:28px;
+  font-weight:700;
+  color:#2A1A14;
+  text-align:right;
+  direction:rtl;
+  line-height:1.2;
+  letter-spacing:0;
+}
+
+/* Solid Oxblood Jumu'ah ribbon */
+.jp__jumuah{
+  margin:24px 64px 0;
+  background:#5A1018;
+  color:#EAD9B8;
+  padding:18px 28px;
+  display:grid;
+  grid-template-columns:1fr 200px 1fr;
+  align-items:center;
+  border-radius:4px;
+}
+.jp__j-en{
+  font-size:19px;
+  font-weight:800;
+  color:#F2E7D2;
+  line-height:1.2;
+}
+.jp__j-en small{
+  display:block;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:0.18em;
+  text-transform:uppercase;
+  color:#EAD9B8;
+  opacity:0.75;
+  margin-bottom:2px;
+}
+.jp__j-time{
+  text-align:center;
+  font-size:38px;
+  font-weight:800;
+  color:#F2E7D2;
+  font-variant-numeric:tabular-nums;
+  line-height:1;
+}
+.jp__j-time small{
+  font-size:14px;
+  font-weight:700;
+  letter-spacing:0.08em;
+  margin-left:5px;
+  opacity:0.75;
+}
+.jp__j-ur{
+  text-align:right;
+  direction:rtl;
+  font-size:22px;
+  font-weight:700;
+  color:#F2E7D2;
+  line-height:1.2;
+  letter-spacing:0;
+}
+.jp__j-ur small{
+  display:block;
+  font-size:12.5px;
+  font-weight:600;
+  color:#EAD9B8;
+  opacity:0.78;
+  margin-bottom:2px;
+  letter-spacing:0;
+}
+
+.jp__sister-note{
+  margin:12px 64px 0;
+  display:flex;
+  justify-content:space-between;
+  font-size:12px;
+  font-weight:600;
+  color:#2A1A14;
+  opacity:0.62;
+}
+.jp__sister-note span:last-child{
+  direction:rtl;
+  font-size:13.5px;
+  letter-spacing:0;
+}
+
+/* Footer with real scannable QR */
+.jp__footer{
+  margin-top:auto;
+  padding:20px 64px 28px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:18px;
+  border-top:1px solid rgba(90,16,24,0.18);
+  background:#EDE2D0;
+}
+.jp__f-text{
+  display:flex;
+  flex-direction:column;
+  gap:3px;
+}
+.jp__f-en{
+  font-size:13px;
+  font-weight:700;
+  color:#2A1A14;
+}
+.jp__f-ur{
+  font-size:14.5px;
+  font-weight:600;
+  color:#5A1018;
+  direction:rtl;
+  text-align:left;
+  letter-spacing:0;
+}
+.jp__f-contact{
+  font-size:12px;
+  font-weight:700;
+  color:#2A1A14;
+  opacity:0.68;
+  margin-top:2px;
+}
+.jp__qr-wrap{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.jp__qr-cap{
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:0.12em;
+  text-transform:uppercase;
+  color:#5A1018;
+  opacity:0.84;
+  text-align:right;
+  line-height:1.4;
+}
+.jp__qr-box{
+  width:88px;
+  height:88px;
+  background:#FFFFFF;
+  border:1px solid rgba(90,16,24,0.32);
+  padding:2px;
+  display:grid;
+  place-items:center;
+  flex:none;
+}
+.jp__qr-box svg{
+  width:100%;
+  height:100%;
+  display:block;
+}
+
+/* Responsive adjustments */
+@media (max-width:960px){
+  .poster-layout{
+    grid-template-columns:minmax(0,1fr);
+    gap:36px;
+  }
+  .poster-panel{
+    position:static;
+    order:1;
+  }
+  .poster-stage{
+    order:2;
+  }
+}
+@media (max-width:520px){
+  .poster-panel__actions .btn{
+    width:100%;
+  }
+}
+
+/* Print / Save as PDF: isolate the poster cleanly at full A4 portrait */
+@page{
+  size:A4 portrait;
+  margin:0;
+}
+@media print{
+  html,body{
+    width:210mm!important;
+    height:297mm!important;
+    margin:0!important;
+    padding:0!important;
+    background:#F4ECE0!important;
+    overflow:hidden!important;
+    -webkit-print-color-adjust:exact!important;
+    print-color-adjust:exact!important;
+  }
+  .hdr,.menu,.ftr,.wa-float,.toast,.progress,.skip,.dhero,.poster-panel,.cursor{
+    display:none!important;
+  }
+  main,#main,.poster-sec,.poster-sec .wrap,.poster-layout,.poster-stage{
+    display:block!important;
+    margin:0!important;
+    padding:0!important;
+    max-width:none!important;
+    width:210mm!important;
+    height:297mm!important;
+  }
+  .poster-frame{
+    width:210mm!important;
+    height:297mm!important;
+    max-width:none!important;
+    border:0!important;
+    border-radius:0!important;
+    box-shadow:none!important;
+    aspect-ratio:auto!important;
+    overflow:hidden!important;
+    opacity:1!important;
+    visibility:visible!important;
+    transform:none!important;
+  }
+  .poster-stage,.poster-stage.rv{
+    opacity:1!important;
+    visibility:visible!important;
+    transform:none!important;
+    -webkit-mask-image:none!important;
+    mask-image:none!important;
+  }
+  .jp{
+    position:static!important;
+    width:210mm!important;
+    height:297mm!important;
+    transform:none!important;
+    opacity:1!important;
+    visibility:visible!important;
+  }
+}
